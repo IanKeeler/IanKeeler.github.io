@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ian Keeler | Backend Engineer</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --border: #2a2a2a;
+      --teal: #00c9b1;
+      --red: #ff4d4d;
+      --text: #e0e0e0;
+      --muted: #888;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Sans', sans-serif;
+      min-height: 100vh;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1rem;
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-left: 2rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    /* ── HOMEPAGE ── */
+    #page-home {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: calc(100vh - 65px);
+      padding: 4rem 3rem;
+      max-width: 900px;
+    }
+
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--teal);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 600;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 span {
+      color: var(--red);
+    }
+
+    .tagline {
+      font-size: 1.1rem;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+
+    .cta {
+      display: inline-block;
+      border: 1px solid var(--teal);
+      color: var(--teal);
+      padding: 0.75rem 1.75rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: background 0.2s, color 0.2s;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .cta:hover {
+      background: var(--teal);
+      color: var(--bg);
+    }
+
+    /* ── BIO PAGE ── */
+    #page-bio {
+      display: none;
+      max-width: 720px;
+      padding: 4rem 3rem;
+      margin: 0 auto;
+    }
+
+    #page-bio h2 {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--teal);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+
+    .bio-photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--teal);
+      margin-bottom: 2.5rem;
+      display: block;
+      background: var(--surface);
+      object-position: 100% 30%;
+    }
+
+    .bio-photo-placeholder {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      background: var(--surface);
+    }
+
+    #page-bio p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--text);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--border);
+      border-top: 1px solid var(--border);
+      margin-top: 4rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a class="nav-logo" href="#" onclick="showPage('home')">ik_</a>
+    <div class="nav-links">
+      <a href="#" onclick="showPage('home')" id="nav-home" class="active">Home</a>
+      <a href="#" onclick="showPage('bio')" id="nav-bio">Bio</a>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <div id="page-home">
+    <p class="eyebrow">Computer Science Senior &mdash; Backend Engineer
+    </p>
+    <h1>Ian<br><span>Keeler.</span></h1>
+    <p class="tagline">
+      Computer Science senior building software and figuring out what's next.
+      I like hard problems, new tools, and writing code that actually works.
+    </p>
+    <a class="cta" onclick="showPage('bio')">Read Bio &rarr;</a>
+  </div>
+
+  <!-- BIO -->
+  <div id="page-bio">
+    <h2>Bio</h2>
+    <img class="bio-photo" src="ianpic.jpg" alt="Ian Keeler" />
+
+    <p>
+      My name is Ian Keeler, and I am a senior undergraduate studying Computer Science.
+      From the beginning of high school, I found myself drawn to CS after my school offered
+      introductory courses freshman year. What started as curiosity quickly became a clear
+      direction, I took every CS class my school had available, and choosing it as my major
+      felt like the natural next step.
+    </p>
+
+    <p>
+      Right now I am finishing up my degree and exploring what comes next. I am most interested
+      in software development, and I am keeping my options open between climbing the ladder at
+      an established company and jumping in with a startup or smaller team that needs someone
+      who can hit the ground running. The current job market is unpredictable, so I am staying
+      flexible and ready to go wherever the right opportunity takes me.
+    </p>
+
+    <p>
+      What keeps me going in this field is simple: I genuinely enjoy learning new things.
+      Computer science is a field that never stops moving, and that suits me. Whether it is
+      picking up a new language, working through a tough problem, or building something from
+      scratch, the process of figuring things out is what I find most rewarding.
+    </p>
+
+    <footer>ian keeler &mdash; CS senior</footer>
+  </div>
+
+  <script>
+    function showPage(page) {
+      document.getElementById('page-home').style.display = page === 'home' ? 'flex' : 'none';
+      document.getElementById('page-bio').style.display = page === 'bio' ? 'block' : 'none';
+      document.getElementById('nav-home').classList.toggle('active', page === 'home');
+      document.getElementById('nav-bio').classList.toggle('active', page === 'bio');
+    }
+  </script>
+
+</body>
+
+</html>
