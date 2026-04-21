@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ian Keeler | Backend Engineer</title>
+  <title>Ian Keeler | Quantum Computing Research</title>
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap"
     rel="stylesheet" />
@@ -38,6 +38,10 @@
       align-items: center;
       padding: 1.5rem 3rem;
       border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 10;
     }
 
     .nav-logo {
@@ -45,6 +49,7 @@
       font-size: 1rem;
       color: var(--teal);
       text-decoration: none;
+      cursor: pointer;
     }
 
     .nav-links a {
@@ -53,6 +58,7 @@
       font-size: 0.9rem;
       margin-left: 2rem;
       transition: color 0.2s;
+      cursor: pointer;
     }
 
     .nav-links a:hover,
@@ -60,14 +66,24 @@
       color: var(--text);
     }
 
-    /* ── HOMEPAGE ── */
+    /* ── PAGE VISIBILITY ── */
+    .page {
+      display: none;
+    }
+
     #page-home {
       display: flex;
+    }
+
+    /* ── HOMEPAGE ── */
+    #page-home {
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
       min-height: calc(100vh - 65px);
-      padding: 4rem 3rem;
       max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0;
     }
 
     .eyebrow {
@@ -111,6 +127,8 @@
       transition: background 0.2s, color 0.2s;
       cursor: pointer;
       background: transparent;
+      margin-right: 1rem;
+      margin-bottom: 1rem;
     }
 
     .cta:hover {
@@ -118,15 +136,28 @@
       color: var(--bg);
     }
 
+    .cta-red {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .cta-red:hover {
+      background: var(--red);
+      color: var(--bg);
+    }
+
+    .study-card-red {
+      border-color: #3a1a1a;
+    }
+
     /* ── BIO PAGE ── */
     #page-bio {
-      display: none;
       max-width: 720px;
       padding: 4rem 3rem;
       margin: 0 auto;
     }
 
-    #page-bio h2 {
+    .page-label {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.8rem;
       color: var(--teal);
@@ -147,21 +178,6 @@
       object-position: 100% 30%;
     }
 
-    .bio-photo-placeholder {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      border: 2px solid var(--border);
-      margin-bottom: 2.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--muted);
-      background: var(--surface);
-    }
-
     #page-bio p {
       font-size: 1rem;
       line-height: 1.85;
@@ -170,6 +186,206 @@
       margin-bottom: 1.5rem;
     }
 
+    /* ── SYNTHESIS PAGE ── */
+    #page-synthesis {
+      max-width: 720px;
+      padding: 4rem 3rem;
+      margin: 0 auto;
+    }
+
+    .doc-body p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--text);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+      text-indent: 2rem;
+    }
+
+    .references-section {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .references-section h3 {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--teal);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .ref-entry {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--text);
+      font-weight: 300;
+      margin-bottom: 1.25rem;
+      padding-left: 2rem;
+      text-indent: -2rem;
+    }
+
+    .ref-entry a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    .ref-entry a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── ARTICLE PAGE ── */
+    #page-article {
+      max-width: 1000px;
+      padding: 4rem 3rem;
+      margin: 0 auto;
+    }
+
+    .article-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--teal);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .article-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      max-width: 750px;
+    }
+
+    .article-subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 650px;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .article-byline {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .article-hero {
+      width: 100%;
+      border: 1px solid var(--border);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .article-img-caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 3rem;
+    }
+
+    .article-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .article-body:first-child {
+      padding-right: 2.5rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .article-body:last-child {
+      padding-left: 2.5rem;
+    }
+
+    .article-column-divider {
+      display: none;
+    }
+
+    @media (max-width: 680px) {
+      .article-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .article-body:first-child {
+        padding-right: 0;
+        border-right: none;
+        margin-bottom: 2rem;
+      }
+
+      .article-body:last-child {
+        padding-left: 0;
+      }
+
+      .article-column-divider {
+        display: none;
+      }
+
+      nav {
+        padding: 1.5rem;
+      }
+
+      #page-home,
+      #page-bio,
+      #page-synthesis,
+      #page-article {
+        padding: 3rem 1.5rem;
+      }
+    }
+
+    .article-body p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--text);
+      font-weight: 300;
+      margin-bottom: 1.25rem;
+    }
+
+    .article-subhead {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--teal);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin: 2rem 0 0.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .article-pullquote {
+      border-left: 2px solid var(--red);
+      padding: 0.75rem 1.25rem;
+      margin: 2rem 0;
+    }
+
+    .article-pullquote p {
+      font-size: 1.05rem !important;
+      color: var(--muted) !important;
+      font-style: italic;
+      line-height: 1.65 !important;
+      margin: 0 !important;
+    }
+
+    .article-attrib {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
     footer {
       text-align: center;
       padding: 2rem;
@@ -179,41 +395,159 @@
       border-top: 1px solid var(--border);
       margin-top: 4rem;
     }
+
+    .home-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 3rem;
+    }
+
+    .home-section {
+      padding: 4rem 3rem;
+      max-width: 900px;
+    }
+
+    .home-section h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .home-section p {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.8;
+      max-width: 680px;
+      margin-bottom: 1.25rem;
+    }
+
+    .studies-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .study-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+    }
+
+    .study-card .study-year {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--teal);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .study-card .study-authors {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .study-card .study-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
   </style>
 </head>
 
 <body>
 
   <nav>
-    <a class="nav-logo" href="#" onclick="showPage('home')">ik_</a>
+    <span class="nav-logo" onclick="showPage('home')">ik_</span>
     <div class="nav-links">
-      <a href="#" onclick="showPage('home')" id="nav-home" class="active">Home</a>
-      <a href="#" onclick="showPage('bio')" id="nav-bio">Bio</a>
+      <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+      <a onclick="showPage('bio')" id="nav-bio">Bio</a>
+      <a onclick="showPage('synthesis')" id="nav-synthesis">Synthesis</a>
+      <a onclick="showPage('article')" id="nav-article">Article</a>
     </div>
   </nav>
 
-  <!-- HOME -->
-  <div id="page-home">
-    <p class="eyebrow">Computer Science Senior &mdash; Backend Engineer
-    </p>
-    <h1>Ian<br><span>Keeler.</span></h1>
-    <p class="tagline">
-      Computer Science senior building software and figuring out what's next.
-      I like hard problems, new tools, and writing code that actually works.
-    </p>
-    <a class="cta" onclick="showPage('bio')">Read Bio &rarr;</a>
+  <!-- ══ HOME ══ -->
+  <div id="page-home" class="page">
+    <div style="padding: 4rem 3rem; max-width: 900px;">
+      <p class="eyebrow">Computer Science Senior &mdash; Quantum Computing Research</p>
+      <h1>Ian<br><span>Keeler.</span></h1>
+      <p class="tagline">
+        Two types of quantum computers are competing to change the world. Neither has won yet.
+        This site looks at the research behind the race.
+      </p>
+      <a class="cta" onclick="showPage('article')">Read the Article &rarr;</a>
+      <a class="cta" onclick="showPage('synthesis')">Read the Synthesis &rarr;</a>
+      <a class="cta cta-red" onclick="showPage('bio')">About Me &rarr;</a>
+    </div>
+
+    <hr class="home-divider" />
+
+    <div class="home-section">
+      <h2>About This Site</h2>
+      <p>
+        Quantum computing has been a "coming soon" technology for years, but the hardware is
+        real and the competition is serious. Right now, two fundamentally different physical
+        approaches are being developed in parallel: one uses charged atoms held in place by
+        laser beams, and the other uses superconducting electrical circuits cooled to near
+        absolute zero. Both can run quantum algorithms. Both have real limitations. And nearly
+        a decade of research has not settled which one will matter more.
+      </p>
+      <p>
+        This site grew out of a science communication course at the University of Colorado.
+        The writing here is an attempt to make that research accessible to people who are
+        curious about quantum computing but do not have a physics background. The core question
+        is simple: which hardware wins, and why does it matter?
+      </p>
+    </div>
+
+    <hr class="home-divider" />
+
+    <div class="home-section">
+      <h2>The Research</h2>
+      <p>
+        Three studies form the backbone of this site. Together they trace the same hardware
+        comparison across nine years, and they keep reaching the same conclusion: the gap
+        between trapped-ion and superconducting systems has not closed. It may be getting wider.
+      </p>
+      <div class="studies-grid">
+        <div class="study-card">
+          <div class="study-year">2017</div>
+          <div class="study-authors">Linke et al.</div>
+          <div class="study-desc">First direct side-by-side comparison of both architectures running identical
+            algorithms. Established that qubit connectivity is the key variable.</div>
+        </div>
+        <div class="study-card">
+          <div class="study-year">2021</div>
+          <div class="study-authors">Blinov, Wu &amp; Monroe</div>
+          <div class="study-desc">Expanded the comparison to multiple commercial cloud systems. Confirmed the
+            connectivity advantage translates to two to three times fewer gate operations.</div>
+        </div>
+        <div class="study-card study-card-red">
+          <div class="study-year" style="color: var(--red);">2026</div>
+          <div class="study-authors">Oralkhan &amp; Zhaxalykov</div>
+          <div class="study-desc">Latest generation hardware tested head to head. Found the performance gap had widened
+            for certain tasks, with GHZ fidelity above 80% on trapped-ion versus below 15% on superconducting.</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>ian keeler &mdash; B.S in Computer Science</footer>
   </div>
 
-  <!-- BIO -->
-  <div id="page-bio">
-    <h2>Bio</h2>
+  <!-- ══ BIO ══ -->
+  <div id="page-bio" class="page">
+    <p class="page-label">Bio</p>
     <img class="bio-photo" src="ianpic.jpg" alt="Ian Keeler" />
 
     <p>
       My name is Ian Keeler, and I am a senior undergraduate studying Computer Science.
       From the beginning of high school, I found myself drawn to CS after my school offered
       introductory courses freshman year. What started as curiosity quickly became a clear
-      direction, I took every CS class my school had available, and choosing it as my major
+      direction. I took every CS class my school had available, and choosing it as my major
       felt like the natural next step.
     </p>
 
@@ -232,15 +566,214 @@
       scratch, the process of figuring things out is what I find most rewarding.
     </p>
 
-    <footer>ian keeler &mdash; CS senior</footer>
+    <p>
+      The quantum computing research on this site came out of a science communication course.
+      I chose the topic because it connects directly to questions I already care about as a CS
+      student: how hardware constraints shape what software can actually do, and what changes
+      when the underlying architecture is completely different from anything we have now.
+    </p>
+
+    <footer>ian keeler &mdash; B.S in Computer Science</footer>
+  </div>
+
+  <!-- ══ SYNTHESIS ══ -->
+  <div id="page-synthesis" class="page">
+    <p class="page-label">Synthesis</p>
+
+    <div class="doc-body">
+      <p>As quantum computing advances from laboratory experiments to commercially available systems, a central question
+        for the field is whether the architectural trade-offs between hardware platforms will persist or be resolved
+        through engineering improvements. Linke et al. (2017) conducted the first direct comparison of trapped-ion and
+        superconducting quantum computers by running identical algorithms on 5-qubit systems from each platform. Their
+        results showed that the trapped-ion system's full connectivity gave it a clear advantage on algorithms requiring
+        interactions between distant qubits, while the superconducting system struggled due to the overhead of SWAP
+        operations needed to work around its limited qubit connections. They concluded that matching algorithm design to
+        hardware architecture would be essential for the future of quantum computing (Linke et al., 2017, p. 3309).
+        Consistent with these early findings, Blinov et al. (2021) expanded the performance comparison between
+        trapped-ion and superconducting hardware to multiple cloud-accessible systems, including several IBM and Rigetti
+        superconducting devices alongside IonQ's trapped-ion platform. Their results confirmed that the connectivity
+        advantage of trapped ions translated to two to three times fewer two-qubit gate operations for the same
+        algorithms, directly reducing error accumulation. Similarly, Oralkhan and Zhaxalykov (2026) tested the latest
+        generation of hardware from both platforms and found that the performance gap had not only persisted but had
+        actually widened for certain tasks. Their 10-qubit GHZ state tests, for example, achieved over 80% fidelity on
+        trapped-ion systems but dropped below 15% on superconducting hardware. Taken together, these three studies
+        spanning nine years of development suggest that the trade-off between connectivity and gate speed is not a
+        temporary engineering problem but a fundamental architectural divide that researchers must account for when
+        designing quantum algorithms. Understanding which architecture best suits a given algorithm is therefore not a
+        minor engineering detail but a prerequisite for realizing the practical potential of quantum computing.</p>
+    </div>
+
+    <div class="references-section">
+      <h3>References</h3>
+
+      <p class="ref-entry">Blinov, S., Wu, B., &amp; Monroe, C. (2021). Comparison of cloud-based ion trap and
+        superconducting quantum computer architectures. <em>AVS Quantum Science</em>, <em>3</em>(3), Article 033801. <a
+          href="https://doi.org/10.1116/5.0058187" target="_blank">https://doi.org/10.1116/5.0058187</a></p>
+
+      <p class="ref-entry">Linke, N. M., Maslov, D., Roetteler, M., Debnath, S., Figgatt, C., Landsman, K. A., Wright,
+        K., &amp; Monroe, C. (2017). Experimental comparison of two quantum computing architectures. <em>Proceedings of
+          the National Academy of Sciences</em>, <em>114</em>(13), 3305–3310. <a
+          href="https://doi.org/10.1073/pnas.1618020114" target="_blank">https://doi.org/10.1073/pnas.1618020114</a></p>
+
+      <p class="ref-entry">Oralkhan, A., &amp; Zhaxalykov, T. (2026). Investigation of hardware architecture effects on
+        quantum algorithm performance: A comparative hardware study. <em>arXiv</em>. <a
+          href="https://doi.org/10.48550/arXiv.2601.05286" target="_blank">https://doi.org/10.48550/arXiv.2601.05286</a>
+      </p>
+    </div>
+
+    <footer>ian keeler &mdash; B.S in Computer Science</footer>
+  </div>
+
+  <!-- ══ ARTICLE ══ -->
+  <div id="page-article" class="page">
+    <p class="article-kicker">Quantum Computing &nbsp;//&nbsp; Technology</p>
+    <h2 class="article-title">Two Roads to a Quantum Computer</h2>
+    <p class="article-subtitle">The race to build machines that could change everything is underway. But physicists
+      can't agree on which path will get us there.</p>
+    <p class="article-byline">Ian Keeler &nbsp;//&nbsp; 2026</p>
+
+    <img class="article-hero" src="ibm-lab.jpg" alt="Researcher in an IBM Quantum lab" />
+    <p class="article-img-caption">Credit: Connie Zhou for IBM</p>
+
+    <div class="article-columns">
+      <div class="article-body">
+
+        <div class="article-subhead">The Race </div>
+
+        <p>Imagine your bank sends you a letter tomorrow: "We regret to inform you that the
+          encryption protecting your account has been broken." Not by a team of hackers, but by a single machine, one
+          that solved in minutes what would take a traditional computer longer than the age of the universe. That
+          machine is a quantum computer. It does not yet exist in the form capable of cracking modern encryption, but
+          the researchers building it are getting closer. The question keeping physicists up at night is not whether
+          such a computer will arrive. It is which design will get there first.</p>
+
+        <p>Two competing approaches have dominated the field for the better part of a decade. One traps individual
+          atoms
+          in electromagnetic fields and uses laser pulses to coax them into performing calculations. The other etches
+          circuits onto chips cooled to temperatures colder than outer space and manipulates artificial atoms made of
+          superconducting metal. They work on completely different physical principles and produce very different
+          results, and as of a 2026 study published on arXiv, researchers Aidar Oralkhan and Temirlan Zhaxalykov of
+          Kazakh British Technical University have produced one of the most detailed comparisons yet, running five
+          quantum algorithms on real trapped-ion and superconducting processors and measuring the results head to
+          head.
+        </p>
+
+        <div class="article-subhead">What is a qubit, anyway?</div>
+
+        <p>To understand why any of this matters, it helps to understand what makes quantum computers different from
+          the
+          one on your desk. A regular computer works in bits, switches that are either on or off, 1 or 0. A quantum
+          computer uses qubits, which can exist in a combination of both states at once through a property called
+          superposition. Think of flipping a coin: a classical bit is either heads or tails once it lands, but a qubit
+          is like a coin spinning in the air, holding both possibilities simultaneously until measured.</p>
+
+        <p>Pair that with entanglement, where measuring one qubit instantly tells you about another, and you get a
+          machine that can work through many possibilities at the same time. The challenge is that qubits are very
+          fragile. Any interference from the environment, heat, vibration, even stray electromagnetic fields, can
+          destroy the quantum state before a calculation finishes. This is why quantum computing is still in the
+          laboratory.</p>
+
+        <div class="article-subhead">The research</div>
+
+        <p>Oralkhan and Zhaxalykov ran five different quantum algorithms on the latest generation of both types of
+          hardware and measured the results head to head. The differences were stark. In one test, generating what
+          physicists call a GHZ state (a 10-qubit quantum arrangement used to benchmark how well a system maintains
+          coherence across multiple qubits), trapped-ion systems achieved fidelity above <span
+            style="color: var(--teal);">80%</span>. Superconducting systems
+          fell below <span style="color: var(--red);">15%</span> on the same test. The researchers found that this gap
+          had not only persisted since earlier comparisons, but had actually widened for certain types of tasks as
+          hardware has advanced.</p>
+
+        <p>The reason comes down to connectivity. In a trapped-ion system, any qubit can directly interact with any
+          other. In a superconducting chip, qubits are only connected to their neighbors, like a grid where each
+          house
+          can only talk to the houses directly next to it, never diagonally or across the street. Complex
+          calculations
+          that need distant qubits to communicate require more intermediate steps, and each step is another
+          opportunity
+          for errors to accumulate.</p>
+
+        <div class=" article-pullquote">
+          <p>"The question keeping physicists up at night is not whether such a computer will arrive. It is which
+            design
+            will get there first."</p>
+        </div>
+
+      </div>
+
+      <div class="article-column-divider"></div>
+
+      <div class="article-body">
+
+        <div class="article-subhead">Two approaches, two trade-offs</div>
+
+        <p>Trapped-ion systems use individual charged atoms suspended in a vacuum by electromagnetic fields. Because
+          they are real atoms, all identical, their quantum behavior is naturally precise. Superconducting systems use
+          artificial atoms: tiny circuits cooled to near absolute zero. They are faster at performing individual
+          operations, but that speed comes with more errors.</p>
+
+        <p>Superconducting systems required circuit depths two to three times deeper than trapped-ion systems to run
+          the
+          same algorithms in the Oralkhan and Zhaxalykov study. Greater depth means more time, more operations, and
+          more
+          opportunities for the fragile quantum state to fall apart. Trapped-ion systems avoid this entirely through
+          full connectivity: any qubit can reach any other directly, keeping circuits shallow and errors low.</p>
+
+        <p>This is not a new discovery. Researchers Norbert Linke and colleagues first documented the connectivity
+          advantage in 2017, and Blinov, Wu, and Monroe confirmed it again in 2021 using commercially available cloud
+          systems. What makes the 2026 study significant is that nine years into the hardware race, the gap has not
+          closed. It may be getting wider.</p>
+
+        <img src="quantum-lab-2.jpg" alt="Quantum computing lab equipment"
+          style="width:100%; border: 1px solid var(--border); margin: 1.5rem 0 0.5rem;" />
+        <p style="font-size:0.8rem; color:var(--muted); font-style:italic; margin-bottom:1.5rem;">Credit: U.S. Air Force
+          photo by Keith Lewis</p>
+
+        <div class="article-subhead">Why it matters to you</div>
+
+        <p>Quantum computers will not replace your laptop. They are not designed for streaming video or writing
+          emails.
+          They are built for a specific class of problems that classical computers cannot handle at scale: simulating
+          the behavior of molecules for drug discovery, optimizing global supply chains, and cracking (or protecting)
+          the encryption that secures nearly all digital communication today.</p>
+
+        <p>When a working, large-scale quantum computer arrives, it will likely be because researchers matched the
+          right
+          hardware to the right problems. As Oralkhan and Zhaxalykov argue, choosing the right architecture for a
+          given
+          algorithm is not a secondary concern. It determines whether the calculation succeeds at all.</p>
+
+        <p>For now, both approaches remain alive. The trapped-ion design leads on accuracy; the superconducting design
+          leads on speed. Neither has yet cleared the bar required for the applications that will actually change
+          medicine, security, and computing as we know it.</p>
+
+        <p>The coin is still spinning.</p>
+
+        <p class="article-attrib">Aidar Oralkhan and Temirlan Zhaxalykov's study, "Investigation of Hardware
+          Architecture Effects on Quantum Algorithm Performance: A Comparative Hardware Study," was published in 2026
+          on
+          arXiv, a preprint repository used by physicists and computer scientists to share research findings prior to
+          formal peer review.</p>
+
+      </div>
+    </div>
+
+    <footer>ian keeler &mdash; B.S in Computer Science</footer>
   </div>
 
   <script>
     function showPage(page) {
-      document.getElementById('page-home').style.display = page === 'home' ? 'flex' : 'none';
-      document.getElementById('page-bio').style.display = page === 'bio' ? 'block' : 'none';
-      document.getElementById('nav-home').classList.toggle('active', page === 'home');
-      document.getElementById('nav-bio').classList.toggle('active', page === 'bio');
+      document.querySelectorAll('.page').forEach(function (p) {
+        p.style.display = 'none';
+      });
+      document.querySelectorAll('.nav-links a').forEach(function (a) {
+        a.classList.remove('active');
+      });
+
+      var target = document.getElementById('page-' + page);
+      target.style.display = page === 'home' ? 'flex' : 'block';
+      document.getElementById('nav-' + page).classList.add('active');
+      window.scrollTo(0, 0);
     }
   </script>
 
